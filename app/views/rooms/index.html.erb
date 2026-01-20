@@ -1,0 +1,20 @@
+<div class="chat-app">
+  <div class="sidebar">
+    <h2>Users</h2>
+
+    <% @users.each do |user| %>
+      <div class="user">
+        <%= button_to user.email,
+              rooms_path(user_id: user.id),
+              method: :post,
+              form_class: "user-form" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="chat-window">
+    <div class="chat-header">
+      Select a user to start chat
+    </div>
+  </div>
+</div>
